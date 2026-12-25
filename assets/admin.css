@@ -1,0 +1,251 @@
+.egydevinfo-siwg-admin .egydevinfo-siwg-status {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	padding: 8px 16px;
+	margin: 16px 0;
+	max-width: 900px;
+}
+.egydevinfo-siwg-status__row {
+	margin: 8px 0;
+}
+.egydevinfo-siwg-status__row--ok .dashicons {
+	color: #1a7f37;
+}
+.egydevinfo-siwg-status__row--todo .dashicons {
+	color: #dba617;
+}
+.egydevinfo-siwg-step {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, .04);
+	padding: 4px 24px 20px;
+	margin: 16px 0;
+	max-width: 900px;
+}
+.egydevinfo-siwg-wizard .egydevinfo-siwg-step {
+	border-inline-start: 4px solid #0b57d0;
+}
+.egydevinfo-siwg-step h2 {
+	margin: 20px 0 16px;
+	padding-bottom: 12px;
+	border-bottom: 1px solid #f0f0f1;
+	font-size: 18px;
+}
+.egydevinfo-siwg-step ol li {
+	margin-bottom: 10px;
+	line-height: 1.6;
+}
+.egydevinfo-siwg-step > p:first-of-type {
+	font-size: 14px;
+	color: #3c434a;
+}
+.egydevinfo-siwg-copy {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+	flex-wrap: wrap;
+	margin-top: 4px;
+	max-width: 100%;
+}
+.egydevinfo-siwg-copy input {
+	max-width: 100%;
+}
+.egydevinfo-siwg-warn {
+	color: #b32d2e;
+}
+.egydevinfo-siwg-check {
+	display: block;
+	margin-bottom: 6px;
+}
+
+/* ---- Wizard header + step indicator -------------------------------- */
+
+.egydevinfo-siwg-wizard .wrap > h1 {
+	margin-bottom: 4px;
+}
+
+.egydevinfo-siwg-wizard__progress {
+	display: flex;
+	list-style: none;
+	margin: 24px 0 0;
+	padding: 0;
+	max-width: 900px;
+	counter-reset: egydevinfo-siwg-step;
+}
+.egydevinfo-siwg-wizard__progress-item {
+	position: relative;
+	flex: 1 1 0;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	padding-top: 32px;
+	counter-increment: egydevinfo-siwg-step;
+	font-size: 12px;
+	line-height: 1.3;
+	color: #646970;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.egydevinfo-siwg-wizard__progress-item::before {
+	content: counter(egydevinfo-siwg-step);
+	position: absolute;
+	top: 0;
+	left: 50%;
+	transform: translateX(-50%);
+	width: 26px;
+	height: 26px;
+	line-height: 23px;
+	box-sizing: border-box;
+	border-radius: 50%;
+	background: #fff;
+	border: 2px solid #c3c4c7;
+	color: #646970;
+	font-weight: 600;
+	font-size: 12px;
+	z-index: 1;
+}
+.egydevinfo-siwg-wizard__progress-item::after {
+	content: "";
+	position: absolute;
+	top: 12px;
+	left: 50%;
+	width: 100%;
+	height: 2px;
+	background: #c3c4c7;
+}
+.egydevinfo-siwg-wizard__progress-item:last-child::after {
+	display: none;
+}
+.egydevinfo-siwg-wizard__progress-item--current {
+	color: #1d2327;
+	font-weight: 600;
+}
+.egydevinfo-siwg-wizard__progress-item--current::before {
+	background: #0b57d0;
+	border-color: #0b57d0;
+	color: #fff;
+	box-shadow: 0 0 0 4px rgba(11, 87, 208, .15);
+}
+.egydevinfo-siwg-wizard__progress-item--done {
+	color: #1a7f37;
+}
+.egydevinfo-siwg-wizard__progress-item--done::before {
+	content: "\2713";
+	background: #edfaef;
+	border-color: #1a7f37;
+	color: #1a7f37;
+}
+.egydevinfo-siwg-wizard__progress-item--done::after {
+	background: #1a7f37;
+}
+
+/* ---- Nav buttons ----------------------------------------------------- */
+
+.egydevinfo-siwg-wizard__nav {
+	margin-top: 20px;
+	padding-top: 16px;
+	border-top: 1px solid #f0f0f1;
+}
+
+/* ---- Start step: "already have a project?" fork --------------------- */
+
+.egydevinfo-siwg-wizard__fork-question {
+	font-size: 16px;
+	font-weight: 600;
+	margin-top: 24px;
+	margin-bottom: 4px;
+}
+.egydevinfo-siwg-wizard__fork {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-bottom: 4px;
+}
+.egydevinfo-siwg-wizard__fork .button {
+	flex: 1 1 240px;
+	justify-content: center;
+	white-space: normal;
+	height: auto;
+	min-height: 46px;
+	padding-top: 10px;
+	padding-bottom: 10px;
+}
+
+/* ---- Client step: the two-row Google console field table ------------ */
+
+.egydevinfo-siwg-wizard__uri-table {
+	width: 100%;
+	max-width: 900px;
+	border-collapse: collapse;
+	margin: 12px 0;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	overflow: hidden;
+}
+.egydevinfo-siwg-wizard__uri-table th,
+.egydevinfo-siwg-wizard__uri-table td {
+	border-top: 1px solid #dcdcde;
+	padding: 12px 14px;
+	text-align: left;
+	vertical-align: top;
+}
+.egydevinfo-siwg-wizard__uri-table tr:first-child th,
+.egydevinfo-siwg-wizard__uri-table tr:first-child td {
+	border-top: none;
+}
+.egydevinfo-siwg-wizard__uri-table th {
+	background: #f6f7f7;
+	width: 260px;
+	font-weight: 600;
+}
+.egydevinfo-siwg-wizard__uri-table th .description {
+	display: inline-block;
+	margin-top: 6px;
+	padding: 1px 8px;
+	border-radius: 10px;
+	font-weight: 500;
+	font-size: 11px;
+	text-transform: uppercase;
+	letter-spacing: .3px;
+	background: #edfaef;
+	color: #1a7f37;
+}
+.egydevinfo-siwg-wizard__uri-table th .description strong {
+	display: inline-block;
+	margin: -1px -8px;
+	padding: 1px 8px;
+	border-radius: 10px;
+	background: #fcf0f1;
+	color: #b32d2e;
+	font-weight: 500;
+}
+
+/* ---- Credentials step ------------------------------------------------ */
+
+.egydevinfo-siwg-wizard input[type="text"].large-text,
+.egydevinfo-siwg-wizard input[type="password"].large-text {
+	max-width: 480px;
+}
+
+/* ---- Narrow admin viewports ------------------------------------------ */
+
+@media screen and (max-width: 782px) {
+	.egydevinfo-siwg-wizard__progress-item {
+		font-size: 0;
+		padding-top: 30px;
+	}
+	.egydevinfo-siwg-wizard__progress-item--current {
+		font-size: 11px;
+	}
+	.egydevinfo-siwg-wizard__uri-table th {
+		width: auto;
+	}
+	.egydevinfo-siwg-wizard__fork .button {
+		flex-basis: 100%;
+	}
+}

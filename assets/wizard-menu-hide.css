@@ -1,0 +1,12 @@
+/* Hides the setup wizard's Dashboard submenu entry on every wp-admin screen.
+ * The page itself stays registered normally (add_dashboard_page(), with a
+ * real, non-empty menu title) so WordPress's own get_admin_page_title()
+ * lookup keeps working; only the visible link is hidden here. Deleting the
+ * submenu entry outright (remove_submenu_page()) breaks that lookup and
+ * leaves WordPress core with a null page title on the next request for this
+ * page, which trips a "Passing null to strip_tags()" deprecation notice in
+ * wp-admin/admin-header.php on PHP 8.1+.
+ */
+#adminmenu a[href*="page=egydevinfo-siwg-wizard"] {
+	display: none;
+}
